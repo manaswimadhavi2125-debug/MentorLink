@@ -72,42 +72,19 @@ The frontend expects the backend at `http://127.0.0.1:8000` by default.
 4. Sign in as the student and book a session with the mentor.
 5. Open an accepted session and use **Join session workspace** to share code and cursor-position events and access the initial WebRTC call controls. Both participants must join the same accepted session. The workspace also works in personal mode without a session.
 
-## 4. Push to GitHub
+## 4. GitHub repository
 
-Create a **Private** repository on GitHub. Do not initialize it with a README if this folder already contains one.
+The project is already committed to the following repository:
 
-From the project root:
-```bash
-git init
-git add .
-git status
-git commit -m "Initial mentor student platform MVP"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/mentor-student-platform.git
-git push -u origin main
-```
-Replace the URL with your own repository URL. Never commit `.env`, passwords, API keys or database credentials. `.gitignore` is included to protect local environment files.
+https://github.com/manaswimadhavi2125-debug/MentorLink
 
-## 5. Deploy on Render
+The repository contains the `frontend/` and `backend/` source folders, this README, the project report, and the Render Blueprint. Keep `.env`, passwords, API keys, and database credentials out of GitHub. `.gitignore` is included to protect local environment files.
 
-This repository includes `render.yaml` for a Render Blueprint deployment.
+## 5. Deployment on Render
 
-1. Push the project to GitHub.
-2. Sign in to Render and choose **New → Blueprint**.
-3. Connect the private GitHub repository and select this project.
-4. Review the PostgreSQL database and two web services shown in `render.yaml`.
-5. Set the backend `SECRET_KEY` to a long random secret when Render asks.
-6. Apply the Blueprint and wait for all services to finish deploying.
-7. Open the backend service URL plus `/health` to confirm it responds.
-8. Open the frontend service URL and test registration/login.
+The repository includes `render.yaml`. The currently configured Render services are linked below in the submission section. Render is configured for automatic deployment from the `main` branch. If deployment configuration is changed, verify the new deployment and test the affected workflows before submission.
 
-If Render cannot resolve a Blueprint environment reference, create the services manually using the build/start commands in `render.yaml`. Set:
-- Backend `DATABASE_URL` to the Render PostgreSQL **Internal Database URL**
-- Backend `SECRET_KEY` to a strong random value
-- Backend `CORS_ORIGINS` to the deployed frontend URL
-- Frontend `NEXT_PUBLIC_API_URL` to the deployed backend URL
-
-Note: `NEXT_PUBLIC_API_URL` is embedded into the frontend at build time. If you change it, trigger a new frontend deploy.
+For a fresh deployment, configure the backend `DATABASE_URL`, a strong `SECRET_KEY`, exact `CORS_ORIGINS`, and the frontend `NEXT_PUBLIC_API_URL`. The frontend API URL is embedded at build time, so changing it requires a new frontend build.
 
 ## API overview
 - `GET /health`
@@ -133,6 +110,20 @@ Interactive API docs: `/docs`.
 
 - [Project report](PROJECT_REPORT.md) — introduction, problem statement, use cases, architecture, technology stack, implemented features, limitations, and conclusion.
 - Screenshots and demo recording: genuine screenshots and a recorded demo still need to be added; they are not included in this repository yet.
+
+
+## Submission checklist
+
+Before submitting, open the deployed frontend and capture genuine screenshots of the landing page, student/mentor registration or login, mentor directory, session request/management, messaging, and workspace. Do not use mock screenshots as proof of a working feature. If a workflow cannot be demonstrated, describe it as pending rather than claiming it is complete.
+
+- [ ] Verify student registration and login.
+- [ ] Verify mentor registration and login with a separate account.
+- [ ] Verify mentor discovery and a session request.
+- [ ] Verify mentor accept/reject and student session view.
+- [ ] Verify messaging and shared workspace with two signed-in participants.
+- [ ] Verify video calling on the network/devices available; TURN may be required.
+- [ ] Add genuine screenshots and a short demo recording link to the project report.
+- [ ] Recheck all deployment links immediately before submission.
 
 ## Verified deployment links
 
