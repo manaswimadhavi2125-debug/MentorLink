@@ -54,7 +54,15 @@ The Next.js frontend calls the FastAPI REST API. The API validates input, authen
 - `PATCH /sessions/{id}/accept` and `/reject` — mentor session decisions.
 - `PATCH /sessions/{id}/cancel` — student cancellation.
 
-## 9. Screenshots and Demonstration
+## 9. Manual Verification Status
+
+The project owner has manually confirmed that the deployed frontend and backend open and that the following core workflows work in the current hosted build:
+- Student/mentor registration and login.
+- Student session booking and mentor accept/reject workflow.
+
+The following areas should be demonstrated separately before claiming full end-to-end verification: messaging, two-user WebSocket code/cursor collaboration, WebRTC audio/video and screen sharing, and behavior on restrictive networks. Deployment status alone is not a substitute for these checks.
+
+## 10. Screenshots and Demonstration
 Screenshots and a recorded demo should be added after running the application in a browser. Suggested captures:
 1. Landing page and account registration.
 2. Mentor listing and student session request.
@@ -64,7 +72,7 @@ Screenshots and a recorded demo should be added after running the application in
 
 **Demo video:** Not yet supplied. Add the final recording URL here when available.
 
-## 10. Deployment
+## 11. Deployment
 A Render Blueprint configuration is included in `render.yaml` for a PostgreSQL database, FastAPI backend, and Next.js frontend. The Render account currently has configured frontend and backend services, and their latest deployments were reported as live by Render.
 
 - Frontend URL: https://mentor-platform-web.onrender.com
@@ -74,10 +82,10 @@ A Render Blueprint configuration is included in `render.yaml` for a PostgreSQL d
 
 These links establish deployed service endpoints, not proof that every application workflow has passed end-to-end browser testing.
 
-## 11. Limitations and Future Scope
+## 12. Limitations and Future Scope
 The current repository is an MVP. Remote cursor positions are relayed and displayed as line/column text, but a visual remote caret is not implemented. Sandboxed code execution, production-grade WebRTC signaling/TURN reliability, email verification, password reset, moderation, rate limiting, automated test coverage, and production security hardening remain future work. Session code sharing uses an in-memory WebSocket room and therefore needs a multi-instance-safe pub/sub layer before horizontal scaling. Review token storage, CORS configuration, and database migrations before production use.
 
-## 12. Conclusion
+## 13. Conclusion
 MentorLink demonstrates a foundation for a one-to-one mentoring platform. The current MVP covers role-based access, mentor discovery, session workflow, messaging endpoints/interface, and an individual code editor. Further end-to-end testing, screenshots, and a demo recording are still needed before presenting it as a complete submission. The hosted MVP URLs are listed above, but deployment alone does not establish that every workflow is production-ready.
 
 ## Repository
