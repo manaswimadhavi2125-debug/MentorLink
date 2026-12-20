@@ -27,6 +27,7 @@ print(greet("MentorLink"))
   const remoteVideo = useRef<HTMLVideoElement | null>(null);
   const localVideo = useRef<HTMLVideoElement | null>(null);
   const suppress = useRef(false);
+  const pendingCandidates = useRef<RTCIceCandidateInit[]>([]);
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("sessionId");
@@ -50,7 +51,11 @@ print(greet("MentorLink"))
       if (msg.type === "signal") await handleSignal(msg.signal);
       if (msg.type === "cursor" && msg.sender_id !== undefined) setRemoteCursor({ line: msg.line, column: msg.column });
     };
-    return () => { ws.close(); socket.current = null; pc.current?.close(); };
+    return () => {
+      ws.close(); socket.current = null; pc.current?.close();
+      local.current?.getTracks().forEach(track => track.stop());
+      local.current = null;
+    };
   }, []);
 
   function send(data: object) {
@@ -72,7 +77,6 @@ print(greet("MentorLink"))
     pc.current = peer;
     peer.onicecandidate = event => { if (event.candidate) send({ type: "signal", signal: { candidate: event.candidate } }); };
     peer.ontrack = event => { setRemoteStream(event.streams[0]); };
-    if (local.current) local.current.getTracks().forEach(track => peer.addTrack(track, local.current!));
     return peer;
   }
 
@@ -80,21 +84,28 @@ print(greet("MentorLink"))
     const peer = await ensurePeer();
     if (signal?.description) {
       await peer.setRemoteDescription(signal.description);
+      for (const candidate of pendingCandidates.current) await peer.addIceCandidate(candidate);
+      pendingCandidates.current = [];
       if (signal.description.type === "offer") {
         const answer = await peer.createAnswer();
         await peer.setLocalDescription(answer);
         send({ type: "signal", signal: { description: peer.localDescription } });
       }
     } else if (signal?.candidate) {
-      try { await peer.addIceCandidate(signal.candidate); } catch {}
+      if (peer.remoteDescription) {
+        try { await peer.addIceCandidate(signal.candidate); } catch {}
+      } else {
+        pendingCandidates.current.push(signal.candidate);
+      }
     }
   }
 
   async function startCall() {
     try {
+      const peer = await ensurePeer();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
       local.current = stream;
-      const peer = await ensurePeer();
+      if (localVideo.current) localVideo.current.srcObject = stream;
       stream.getTracks().forEach(track => peer.addTrack(track, stream));
       const offer = await peer.createOffer();
       await peer.setLocalDescription(offer);
@@ -130,7 +141,8 @@ print(greet("MentorLink"))
   function endCall() {
     pc.current?.close(); pc.current = null;
     local.current?.getTracks().forEach(track => track.stop()); local.current = null;
-    setRemoteStream(null); if (localVideo.current) localVideo.current.srcObject = null; setCallStatus("Call ended");
+    pendingCandidates.current = [];
+    setRemoteStream(null); if (localVideo.current) localVideo.current.srcObject = null; if (remoteVideo.current) remoteVideo.current.srcObject = null; setCallStatus("Call ended");
   }
 
   useEffect(() => { if (remoteVideo.current && remoteStream) remoteVideo.current.srcObject = remoteStream; }, [remoteStream]);
