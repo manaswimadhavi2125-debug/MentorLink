@@ -23,18 +23,6 @@ export default function WorkspacePage() {
   const remoteVideo = useRef<HTMLVideoElement | null>(null);
   const localVideo = useRef<HTMLVideoElement | null>(null);
   const suppress = useRef(false);
-  const [language, setLanguage] = useState("python");
-  const [sessionId, setSessionId] = useState("");
-  const [connection, setConnection] = useState("Personal workspace");
-  const [callStatus, setCallStatus] = useState("Not connected");
-  const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
-  const [muted, setMuted] = useState(false);
-  const [cameraOff, setCameraOff] = useState(false);\n  const [remoteCursor, setRemoteCursor] = useState<{line:number;column:number}|null>(null);
-  const socket = useRef<WebSocket | null>(null);
-  const pc = useRef<RTCPeerConnection | null>(null);
-  const local = useRef<MediaStream | null>(null);
-  const remoteVideo = useRef<HTMLVideoElement | null>(null);\n  const localVideo = useRef<HTMLVideoElement | null>(null);
-  const suppress = useRef(false);
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("sessionId");
