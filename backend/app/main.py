@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.db.database import Base, engine
-from app.models import User, MentoringSession  # noqa: F401 - registers models
+from app.models.user import User
+from app.models.session import MentoringSession  # noqa: F401 - registers models
 from app.routers import auth, mentors, sessions
 
 Base.metadata.create_all(bind=engine)
