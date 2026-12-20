@@ -43,7 +43,8 @@ export default function WorkspacePage() {
         setCode(msg.code);
         window.setTimeout(() => { suppress.current = false; }, 0);
       }
-      if (msg.type === "signal") await handleSignal(msg.signal);\n      if (msg.type === "cursor" && msg.sender_id !== undefined) setRemoteCursor({ line: msg.line, column: msg.column });
+      if (msg.type === "signal") await handleSignal(msg.signal);
+      if (msg.type === "cursor" && msg.sender_id !== undefined) setRemoteCursor({ line: msg.line, column: msg.column });
     };
     return () => { ws.close(); socket.current = null; pc.current?.close(); };
   }, []);
@@ -52,7 +53,11 @@ export default function WorkspacePage() {
     if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(data));
   }
 
-  function changeCursor(event: any) {\n    if (sessionId && event?.position) send({ type: "cursor", line: event.position.lineNumber, column: event.position.column });\n  }\n\n  function changeCode(value: string) {
+  function changeCursor(event: any) {
+    if (sessionId && event?.position) send({ type: "cursor", line: event.position.lineNumber, column: event.position.column });
+  }
+
+  function changeCode(value: string) {
     setCode(value);
     if (!suppress.current && sessionId) send({ type: "code", code: value });
   }
