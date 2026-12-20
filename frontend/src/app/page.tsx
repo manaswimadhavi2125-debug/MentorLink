@@ -182,7 +182,7 @@ export default function HomePage() {
                         </button>
                       )}
 
-                      {s.status === "accepted" && <Chat sessionId={s.id} meId={user.id} />}
+                      {s.status === "accepted" && <div className="mt-3 flex flex-wrap items-center gap-3"><Chat sessionId={s.id} meId={user.id} /><Link href={`/workspace?sessionId=${s.id}`} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Join session workspace</Link></div>}
                     </li>
                   ))}
                 </ul>
