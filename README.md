@@ -126,7 +126,7 @@ Interactive API docs: `/docs`.
 - Add authorization tests and automated tests
 - Configure exact CORS origins
 - Add privacy policy, terms and data deletion workflow
-- Complete cursor synchronization, add sandboxed code execution, harden WebRTC with TURN and signaling tests, and review chat polling/media permissions
+- Add a rendered remote cursor decoration, implement sandboxed code execution, harden WebRTC with TURN and signaling tests, and review chat polling/media permissions
 - Review database backups, monitoring and deployment security
 
 ## Internship submission documentation
