@@ -30,3 +30,22 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.local
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node dependencies and build
+node_modules/
+.next/
