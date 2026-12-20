@@ -34,7 +34,7 @@ async def session_realtime(websocket: WebSocket, session_id: int, token: str = "
         await websocket.send_json({"type": "presence", "message": "Connected to the live session"})
         while True:
             message = await websocket.receive_json()
-            if not isinstance(message, dict) or message.get("type") not in {"code", "signal", "chat"}:
+            if not isinstance(message, dict) or message.get("type") not in {"code", "signal", "chat", "cursor"}:
                 continue
             message["sender_id"] = user.id
             for peer in list(room):
