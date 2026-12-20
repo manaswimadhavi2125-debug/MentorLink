@@ -9,12 +9,12 @@ A full-stack starter for a one-to-one mentoring platform.
 - Mentor directory
 - Student session booking and session lists
 - Next.js + TypeScript + Tailwind frontend
-- Starter code workspace using Monaco Editor (local editor only; not collaborative yet)
+- Monaco code workspace with session-scoped live code updates over an authenticated FastAPI WebSocket (cursor sync and code execution are not included yet)\n- Accepted-session workspace join links and an initial peer-to-peer WebRTC video/screen-sharing interface
 - Render Blueprint (`render.yaml`)
 - Environment examples and Git ignore rules
 
 ## Important scope note
-This is a working MVP foundation, not a finished production platform. Real-time collaborative editing, persistent chat, WebRTC video rooms, email verification, password reset, moderation, rate limiting, automated tests and production security hardening still need implementation.
+This is a working MVP foundation, not a finished production platform. Cursor-position synchronization, secure sandboxed code execution, robust WebRTC TURN/signaling reliability, email verification, password reset, moderation, rate limiting, automated tests and production security hardening still need implementation. Session chat messages are stored by the API and refreshed by polling.
 
 ## Requirements
 - Python 3.11+
@@ -69,7 +69,7 @@ The frontend expects the backend at `http://127.0.0.1:8000` by default.
 2. Register one account with role `mentor`.
 3. Register another account with role `student` using a different email.
 4. Sign in as the student and book a session with the mentor.
-5. The workspace route (`/workspace`) contains a standalone Monaco code editor.
+5. Open an accepted session and use **Join session workspace** to share code and access the WebRTC call controls. The workspace also works in personal mode without a session.
 
 ## 4. Push to GitHub
 
@@ -125,7 +125,7 @@ Interactive API docs: `/docs`.
 - Add authorization tests and automated tests
 - Configure exact CORS origins
 - Add privacy policy, terms and data deletion workflow
-- Implement chat persistence, collaborative editor synchronization and WebRTC signaling/media permissions
+- Complete cursor synchronization, add sandboxed code execution, harden WebRTC with TURN and signaling tests, and review chat polling/media permissions
 - Review database backups, monitoring and deployment security
 
 ## Internship submission documentation
@@ -136,4 +136,4 @@ Interactive API docs: `/docs`.
 
 ## Current project status
 
-This repository contains an MVP starter. It is not a production-complete platform. Real-time collaborative editing and WebRTC video are not implemented; the Monaco workspace is a standalone editor. Review the limitations and future scope in [PROJECT_REPORT.md](PROJECT_REPORT.md) before submitting.
+This repository contains an MVP. Session-scoped live code text updates and an initial WebRTC video/screen-sharing flow are implemented, but cursor synchronization, sandboxed code execution and production-grade call reliability are not yet implemented. Review the limitations and future scope in [PROJECT_REPORT.md](PROJECT_REPORT.md) before submitting.
