@@ -15,7 +15,7 @@ export default function WorkspacePage() {
   const [callStatus, setCallStatus] = useState("Not connected");
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [muted, setMuted] = useState(false);
-  const [cameraOff, setCameraOff] = useState(false);
+  const [cameraOff, setCameraOff] = useState(false);\n  const [remoteCursor, setRemoteCursor] = useState<{line:number;column:number}|null>(null);
   const socket = useRef<WebSocket | null>(null);
   const pc = useRef<RTCPeerConnection | null>(null);
   const local = useRef<MediaStream | null>(null);
@@ -41,7 +41,7 @@ export default function WorkspacePage() {
         setCode(msg.code);
         window.setTimeout(() => { suppress.current = false; }, 0);
       }
-      if (msg.type === "signal") await handleSignal(msg.signal);
+      if (msg.type === "signal") await handleSignal(msg.signal);\n      if (msg.type === "cursor" && msg.sender_id !== undefined) setRemoteCursor({ line: msg.line, column: msg.column });
     };
     return () => { ws.close(); socket.current = null; pc.current?.close(); };
   }, []);
@@ -50,7 +50,7 @@ export default function WorkspacePage() {
     if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(data));
   }
 
-  function changeCode(value: string) {
+  function changeCursor(event: any) {\n    if (sessionId && event?.position) send({ type: "cursor", line: event.position.lineNumber, column: event.position.column });\n  }\n\n  function changeCode(value: string) {
     setCode(value);
     if (!suppress.current && sessionId) send({ type: "code", code: value });
   }
@@ -139,8 +139,8 @@ export default function WorkspacePage() {
               <span className="text-sm font-semibold">main.{language === "python" ? "py" : language === "javascript" ? "js" : "ts"}</span>
               <select value={language} onChange={e => setLanguage(e.target.value)} className="rounded-lg bg-slate-800 px-3 py-2 text-sm"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option></select>
             </div>
-            <Editor height="520px" theme="vs-dark" language={language} value={code} onChange={value => changeCode(value || "")} options={{ minimap: { enabled: false }, fontSize: 14, automaticLayout: true }} />
-            <p className="bg-slate-900 px-4 py-2 text-xs text-slate-400">Changes are shared with connected participants in this accepted session. Cursor-position sync and code execution are not included.</p>
+            <Editor height="520px" theme="vs-dark" language={language} value={code} onChange={value => changeCode(value || "")} onMount={(_editor, monaco) => { _editor.onDidChangeCursorPosition(changeCursor); }} options={{ minimap: { enabled: false }, fontSize: 14, automaticLayout: true }} />
+            <p className="bg-slate-900 px-4 py-2 text-xs text-slate-400">Code and cursor positions are broadcast to connected participants in this accepted session. {remoteCursor ? `Remote cursor: line ${remoteCursor.line}, column ${remoteCursor.column}.` : "Waiting for another participant."} Code execution is not included.</p>
           </div>
           <aside className="space-y-4">
             <div className="rounded-2xl border border-slate-700 bg-slate-900 p-4">
