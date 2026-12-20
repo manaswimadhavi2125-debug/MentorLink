@@ -9,12 +9,13 @@ A full-stack starter for a one-to-one mentoring platform.
 - Mentor directory
 - Student session booking and session lists
 - Next.js + TypeScript + Tailwind frontend
-- Monaco code workspace with session-scoped live code updates over an authenticated FastAPI WebSocket (cursor sync and code execution are not included yet)\n- Accepted-session workspace join links and an initial peer-to-peer WebRTC video/screen-sharing interface
+- Monaco code workspace with session-scoped code and cursor-position broadcasts over an authenticated FastAPI WebSocket (no code execution)
+- Accepted-session workspace join links and an initial peer-to-peer WebRTC video/screen-sharing interface
 - Render Blueprint (`render.yaml`)
 - Environment examples and Git ignore rules
 
 ## Important scope note
-This is a working MVP foundation, not a finished production platform. Cursor-position synchronization, secure sandboxed code execution, robust WebRTC TURN/signaling reliability, email verification, password reset, moderation, rate limiting, automated tests and production security hardening still need implementation. Session chat messages are stored by the API and refreshed by polling.
+This is a working MVP foundation, not a finished production platform. Code and cursor-position events are relayed to the other connected participant over an authenticated WebSocket. The current cursor UI displays the latest remote line and column as text; it does not render a remote caret decoration. Code execution is not implemented. WebRTC uses a basic peer-to-peer signaling flow and a public STUN server; a TURN service and broader cross-network testing are needed for reliable production calls. Session chat messages are stored by the API and refreshed by polling. Email verification, password reset, moderation, rate limiting, automated tests and production security hardening remain outstanding.
 
 ## Requirements
 - Python 3.11+
@@ -69,7 +70,7 @@ The frontend expects the backend at `http://127.0.0.1:8000` by default.
 2. Register one account with role `mentor`.
 3. Register another account with role `student` using a different email.
 4. Sign in as the student and book a session with the mentor.
-5. Open an accepted session and use **Join session workspace** to share code and access the WebRTC call controls. The workspace also works in personal mode without a session.
+5. Open an accepted session and use **Join session workspace** to share code and cursor-position events and access the initial WebRTC call controls. Both participants must join the same accepted session. The workspace also works in personal mode without a session.
 
 ## 4. Push to GitHub
 
@@ -131,9 +132,17 @@ Interactive API docs: `/docs`.
 ## Internship submission documentation
 
 - [Project report](PROJECT_REPORT.md) — introduction, problem statement, use cases, architecture, technology stack, implemented features, limitations, and conclusion.
-- Screenshots and demo recording: add genuine screenshots and a video URL after running the app. They are not included yet.
-- Deployment: `render.yaml` is a deployment blueprint, not a live deployment. Add the verified frontend and backend URLs here after deploying and testing both services.
+- Screenshots and demo recording: genuine screenshots and a recorded demo still need to be added; they are not included in this repository yet.
+
+## Verified deployment links
+
+- Frontend: https://mentor-platform-web.onrender.com
+- Backend: https://mentor-platform-api-b6lg.onrender.com
+- API documentation: https://mentor-platform-api-b6lg.onrender.com/docs
+- Backend health endpoint: https://mentor-platform-api-b6lg.onrender.com/health
+
+The Render services are configured for automatic deployment from the `main` branch. These URLs identify the configured services; test account creation, login, session workflows, chat, WebSocket collaboration and video calling in a real browser before treating the whole application as acceptance-tested.
 
 ## Current project status
 
-This repository contains an MVP. Session-scoped live code text updates and an initial WebRTC video/screen-sharing flow are implemented, but cursor synchronization, sandboxed code execution and production-grade call reliability are not yet implemented. Review the limitations and future scope in [PROJECT_REPORT.md](PROJECT_REPORT.md) before submitting.
+This repository contains a deployed MVP. Student/mentor accounts, session request and decision workflows, persistent chat API, a Monaco editor, authenticated session WebSocket broadcasts for code and cursor-position events, and an initial WebRTC video/screen-sharing interface are present. Code execution, a rendered remote caret, robust TURN-backed calls, automated end-to-end tests, screenshots and a demo recording are not complete. Review [PROJECT_REPORT.md](PROJECT_REPORT.md) before submission.
