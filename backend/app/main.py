@@ -6,7 +6,7 @@ from app.models.user import User
 from app.models.session import MentoringSession  # noqa: F401 - registers models
 from app.routers import auth, mentors, sessions
 from app.models.message import Message  # noqa: F401
-from app.routers import messages
+from app.routers import messages, realtime
 
 Base.metadata.create_all(bind=engine)
 
@@ -28,6 +28,7 @@ app.include_router(auth.router)
 app.include_router(mentors.router)
 app.include_router(sessions.router)
 app.include_router(messages.router)
+app.include_router(realtime.router)
 
 @app.get("/", tags=["Status"])
 def home():
