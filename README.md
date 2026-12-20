@@ -127,3 +127,13 @@ Interactive API docs: `/docs`.
 - Add privacy policy, terms and data deletion workflow
 - Implement chat persistence, collaborative editor synchronization and WebRTC signaling/media permissions
 - Review database backups, monitoring and deployment security
+
+## Internship submission documentation
+
+- [Project report](PROJECT_REPORT.md) — introduction, problem statement, use cases, architecture, technology stack, implemented features, limitations, and conclusion.
+- Screenshots and demo recording: add genuine screenshots and a video URL after running the app. They are not included yet.
+- Deployment: `render.yaml` is a deployment blueprint, not a live deployment. Add the verified frontend and backend URLs here after deploying and testing both services.
+
+## Current project status
+
+This repository contains an MVP starter. It is not a production-complete platform. Real-time collaborative editing and WebRTC video are not implemented; the Monaco workspace is a standalone editor. Review the limitations and future scope in [PROJECT_REPORT.md](PROJECT_REPORT.md) before submitting.
