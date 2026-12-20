@@ -8,7 +8,11 @@ const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 export default function WorkspacePage() {
-  const [code, setCode] = useState('def greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("MentorLink"))\n');
+  const [code, setCode] = useState(`def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("MentorLink"))
+`);
   const [language, setLanguage] = useState("python");
   const [sessionId, setSessionId] = useState("");
   const [connection, setConnection] = useState("Personal workspace");
