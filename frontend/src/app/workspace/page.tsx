@@ -19,7 +19,7 @@ export default function WorkspacePage() {
   const socket = useRef<WebSocket | null>(null);
   const pc = useRef<RTCPeerConnection | null>(null);
   const local = useRef<MediaStream | null>(null);
-  const remoteVideo = useRef<HTMLVideoElement | null>(null);
+  const remoteVideo = useRef<HTMLVideoElement | null>(null);\n  const localVideo = useRef<HTMLVideoElement | null>(null);
   const suppress = useRef(false);
 
   useEffect(() => {
@@ -119,7 +119,7 @@ export default function WorkspacePage() {
   function endCall() {
     pc.current?.close(); pc.current = null;
     local.current?.getTracks().forEach(track => track.stop()); local.current = null;
-    setRemoteStream(null); setCallStatus("Call ended");
+    setRemoteStream(null); if (localVideo.current) localVideo.current.srcObject = null; setCallStatus("Call ended");
   }
 
   useEffect(() => { if (remoteVideo.current && remoteStream) remoteVideo.current.srcObject = remoteStream; }, [remoteStream]);
@@ -146,7 +146,7 @@ export default function WorkspacePage() {
             <div className="rounded-2xl border border-slate-700 bg-slate-900 p-4">
               <h2 className="font-bold">1-on-1 video call</h2>
               <p className="mt-1 text-xs text-slate-400">Peer-to-peer call using WebRTC. Both participants must open this session workspace.</p>
-              <video ref={remoteVideo} autoPlay playsInline className="mt-3 aspect-video w-full rounded-xl bg-black" />
+              <div className="mt-3 grid grid-cols-2 gap-2"><video ref={remoteVideo} autoPlay playsInline className="aspect-video w-full rounded-xl bg-black" /><video ref={localVideo} autoPlay muted playsInline className="aspect-video w-full rounded-xl bg-black" /></div>
               <p className="mt-2 text-xs text-slate-400">{callStatus}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button onClick={startCall} className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold">Start call</button>
