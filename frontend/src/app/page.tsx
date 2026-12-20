@@ -71,6 +71,27 @@ export default function HomePage() {
 
   function logout() { localStorage.removeItem("mentor_token"); setUser(null); setSessions([]); setMessage("You have signed out."); }
 
+async function updateSession(sessionId: number, action: "accept" | "reject" | "cancel") {
+  setBusy(true);
+  setMessage("");
+
+  try {
+    await api<MentorSession>(
+      `/sessions/${sessionId}/${action}`,
+      { method: "PATCH" },
+      true
+    );
+
+    setMessage(`Session ${action}ed successfully.`);
+    await loadDashboard();
+  } catch (error) {
+    setMessage(error instanceof Error ? error.message : "Could not update session.");
+  } finally {
+    setBusy(false);
+  }
+}
+
+
   return (
     <main className="min-h-screen">
       <header className="border-b bg-white">
@@ -129,7 +150,56 @@ export default function HomePage() {
             {user.role === "mentor" && <div className="mt-7 border-t pt-6"><h3 className="font-bold">Your mentor profile</h3><p className="mt-2 text-sm text-slate-600">Your account is listed in the mentor directory. Students can request sessions with you.</p></div>}
             <div className="mt-7 border-t pt-6">
               <h3 className="font-bold">Your sessions</h3>
-              {sessions.length ? <ul className="mt-3 space-y-3">{sessions.map(s => <li key={s.id} className="rounded-xl bg-slate-50 p-4"><p className="font-semibold">{s.topic}</p><p className="mt-1 text-sm text-slate-500">{new Date(s.scheduled_at).toLocaleString()} · {s.status}</p></li>)}</ul> : <p className="mt-2 text-sm text-slate-500">No session requests yet.</p>}
+              
+{sessions.length ? (
+  <ul className="mt-3 space-y-3">
+    {sessions.map(s => (
+      <li key={s.id} className="rounded-xl bg-slate-50 p-4">
+        <p className="font-semibold">{s.topic}</p>
+
+        <p className="mt-1 text-sm text-slate-500">
+          {new Date(s.scheduled_at).toLocaleString()} · {s.status}
+        </p>
+
+        {s.status === "requested" && user.role === "mentor" && (
+          <div className="mt-3 flex gap-2">
+            <button
+              disabled={busy}
+              onClick={() => updateSession(s.id, "accept")}
+              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            >
+              Accept
+            </button>
+
+            <button
+              disabled={busy}
+              onClick={() => updateSession(s.id, "reject")}
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            >
+              Reject
+            </button>
+          </div>
+        )}
+
+        {(s.status === "requested" || s.status === "accepted") &&
+          user.role === "student" && (
+            <button
+              disabled={busy}
+              onClick={() => updateSession(s.id, "cancel")}
+              className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 disabled:opacity-50"
+            >
+              Cancel session
+            </button>
+          )}
+      </li>
+    ))}
+  </ul>
+) : (
+  <p className="mt-2 text-sm text-slate-500">
+    No session requests yet.
+  </p>
+)}
+
             </div>
             {message && <p className="mt-4 rounded-xl bg-indigo-50 p-3 text-sm text-indigo-800">{message}</p>}
           </div>
