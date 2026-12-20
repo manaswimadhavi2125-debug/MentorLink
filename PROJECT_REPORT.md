@@ -37,7 +37,7 @@ The Next.js frontend calls the FastAPI REST API. The API validates input, authen
 - Mentor directory endpoint.
 - Session request creation and per-user session listing.
 - Mentor accept/reject actions and student cancellation.
-- Messaging API and frontend chat component.
+- Persistent session messaging API and frontend chat component with periodic refresh.\n- Accepted-session workspace join links.\n- Initial WebRTC peer-to-peer audio/video and screen-sharing controls; reliable connectivity may require TURN configuration.
 - Monaco-based code workspace (standalone editor; not synchronized collaborative editing).
 
 ## 8. API Overview
@@ -69,7 +69,7 @@ A Render Blueprint configuration is included in `render.yaml` for a PostgreSQL d
 - API documentation: `<backend-url>/docs` after deployment.
 
 ## 11. Limitations and Future Scope
-The current repository is an MVP starter. Real-time collaborative editor synchronization, production-ready persistent chat behavior, WebRTC video rooms, email verification, password reset, moderation, rate limiting, automated test coverage, and production security hardening remain future work. Review token storage, CORS configuration, and database migrations before production use.
+The current repository is an MVP. Cursor-position synchronization, sandboxed code execution, production-grade WebRTC signaling/TURN reliability, email verification, password reset, moderation, rate limiting, automated test coverage, and production security hardening remain future work. Session code sharing uses an in-memory WebSocket room and therefore needs a multi-instance-safe pub/sub layer before horizontal scaling. Review token storage, CORS configuration, and database migrations before production use.
 
 ## 12. Conclusion
 MentorLink demonstrates a foundation for a one-to-one mentoring platform. The current MVP covers role-based access, mentor discovery, session workflow, messaging endpoints/interface, and an individual code editor. Further testing, screenshots, a demo recording, and verified hosting are needed before presenting it as a fully deployed production system.
