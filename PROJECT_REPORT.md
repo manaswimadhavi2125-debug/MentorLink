@@ -78,7 +78,7 @@ These links establish deployed service endpoints, not proof that every applicati
 The current repository is an MVP. Remote cursor positions are relayed and displayed as line/column text, but a visual remote caret is not implemented. Sandboxed code execution, production-grade WebRTC signaling/TURN reliability, email verification, password reset, moderation, rate limiting, automated test coverage, and production security hardening remain future work. Session code sharing uses an in-memory WebSocket room and therefore needs a multi-instance-safe pub/sub layer before horizontal scaling. Review token storage, CORS configuration, and database migrations before production use.
 
 ## 12. Conclusion
-MentorLink demonstrates a foundation for a one-to-one mentoring platform. The current MVP covers role-based access, mentor discovery, session workflow, messaging endpoints/interface, and an individual code editor. Further testing, screenshots, a demo recording, and verified hosting are needed before presenting it as a fully deployed production system.
+MentorLink demonstrates a foundation for a one-to-one mentoring platform. The current MVP covers role-based access, mentor discovery, session workflow, messaging endpoints/interface, and an individual code editor. Further end-to-end testing, screenshots, and a demo recording are still needed before presenting it as a complete submission. The hosted MVP URLs are listed above, but deployment alone does not establish that every workflow is production-ready.
 
 ## Repository
 [GitHub — MentorLink](https://github.com/manaswimadhavi2125-debug/MentorLink)
